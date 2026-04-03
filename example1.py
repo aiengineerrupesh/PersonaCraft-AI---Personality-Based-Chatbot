@@ -35,7 +35,7 @@ if "messages" not in st.session_state:
    st.session_state.messages=load_chat_history()
 for msg in st.session_state.messages:
     if msg["role"]!="system":
-   st.chat_message(msg["role"]).markdown(msg["content"])
+     st.chat_message(msg["role"]).markdown(msg["content"])
 st.title("🐍 Pymentor-Python Tutor Chatbot")
 st.subheader("💡 Welcome To Your AI Powered Python Assistant")
 st.set_page_config(page_title="Pymentor" ,layout="centered")
