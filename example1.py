@@ -16,10 +16,14 @@ def load_chat_history():
       with open(CHAT_FILE,"r")as f:
          return json.load(f)
    else:
-        return[{"role":"system","content":("you are a pymentor,"
-        "you answered only python related question ."
-        "politely refuse non python question"
-        )}]
+        return[{"role":"system","content":
+                ("you are a pymentor,"
+                "you answered only python related question ."
+                "politely refuse non python question"
+
+               )}]
+               
+               
 
 def chat_with_open_ai(messages,placeholder):
     response=client.responses.create(model="gpt-5.1",input=messages,stream=True)
@@ -31,14 +35,15 @@ def chat_with_open_ai(messages,placeholder):
          full_response+=token
          placeholder.markdown(full_response)
     return full_response
+
+st.title("🐍 Pymentor-Python Tutor Chatbot")
+st.subheader("💡 Welcome To Your AI Powered Python Assistant")
+st.set_page_config(page_title="Pymentor" ,layout="centered")
 if "messages" not in st.session_state:
    st.session_state.messages=load_chat_history()
 for msg in st.session_state.messages:
     if msg["role"]!="system":
      st.chat_message(msg["role"]).markdown(msg["content"])
-st.title("🐍 Pymentor-Python Tutor Chatbot")
-st.subheader("💡 Welcome To Your AI Powered Python Assistant")
-st.set_page_config(page_title="Pymentor" ,layout="centered")
 with st.form("login_form",clear_on_submit=True):
    user_input=st.text_area("Ask a Python Question:",height=100,placeholder="e.g. Explain Python List With example")
    clicked=st.form_submit_button("pymentor")
@@ -55,4 +60,5 @@ with st.form("login_form",clear_on_submit=True):
          save_chat_history(st.session_state.messages)
       st.rerun()
     
+
 
